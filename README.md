@@ -1,10 +1,10 @@
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
+
 # IAPR-5- Module 5 - FoC
 ## 9. Implementation of recursion.
 ## 10. Implementation of programs using pointer arithmetic.
 # Ex.No:21
   Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
-# Date : 
+# Date : 11-11-2026
 # Aim:
  To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
 # Algorithm:
@@ -39,7 +39,48 @@
 ### Step 12: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void swapv(int, int);
+void swapr(int *, int *);
+
+int main() {
+    int a = 10, b = 20;
+
+    printf("--- Call by Value ---\n");
+    printf("Before calling swapv(): a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After calling swapv(): a = %d, b = %d\n\n", a, b);
+
+    printf("--- Call by Reference ---\n");
+    printf("Before calling swapr(): a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After calling swapr(): a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+
+void swapv(int x, int y) {
+    int temp;
+    temp = x;
+    x = y;
+    y = temp;
+    printf("Inside swapv() (formal parameters): x = %d, y = %d\n", x, y);
+}
+
+void swapr(int *x, int *y) {
+    int temp;
+    temp = *x;
+    *x = *y;
+    *y = temp;
+    printf("Inside swapr() (actual parameters): *x = %d, *y = %d\n", *x, *y);
+}
+```
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0e2474fa-aa77-4e6c-b8c6-7fcd612cf38c" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -48,7 +89,7 @@
 # IAPR-5- Module 5 - FoC
 # Ex.No:22
   Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
-# Date : 
+# Date :  11-11-2026
 # Aim:
   To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
 # Algorithm:
@@ -77,7 +118,37 @@
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int fibo(int x);
+
+int main() {
+    int n, i;
+
+    printf("Enter a positive integer n: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series of %d terms:\n", n);
+    for (i = 0; i < n; i++) {
+        printf("%d ", fibo(i));
+    }
+    printf("\n");
+
+    return 0;
+}
+
+int fibo(int x) {
+    if (x == 0 || x == 1) {
+        return x;
+    } else {
+        return fibo(x - 1) + fibo(x - 2);
+    }
+}
+```
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65d115d3-f44e-4824-94b1-bd93a55b999f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -86,7 +157,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:23
    Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
-# Date : 
+# Date :  11-11-2026
 # Aim:
   To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
 # Algorithm:
@@ -119,7 +190,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit);
+
+int main() {
+    int lowerLimit, upperLimit;
+
+    printf("Enter the lower limit: ");
+    scanf("%d", &lowerLimit);
+
+    printf("Enter the upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Even/Odd numbers between %d and %d:\n", lowerLimit, upperLimit);
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+
+    return 0;
+}
+
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit) {
+        return;
+    }
+
+    if (cur == limit) {
+        printf("%d", cur);
+    } else {
+        printf("%d, ", cur);
+    }
+
+    printEvenOdd(cur + 2, limit);
+}
+```
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3d054256-6997-44f5-b063-de080bbcb034" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +269,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *ptr;
+    int n, i, sum = 0;
+
+    printf("Enter the number of integers: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if (ptr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    printf("Sum = %d\n", sum);
+
+    free(ptr);
+
+    return 0;
+}
+```
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2d6d9482-4638-482f-b33a-f7e6ca7cba9d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -170,7 +314,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:25
    Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
-# Date : 
+# Date :  11-11-2026
 # Aim:
   To implement a C program that reads integers into an array and displays the elements using a user-defined function.
 # Algorithm:
@@ -197,6 +341,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void displayArray(int *arr, int size);
+
+int main() {
+    int arr[5];
+    int i;
+
+    printf("Enter 5 integers:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+void displayArray(int *arr, int size) {
+    int i;
+    printf("Array elements are:\n");
+    for (i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+}
+```
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/68bc53a7-4c89-4e5f-907f-4e5a59c7e078" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
